@@ -1,0 +1,286 @@
+
+/* QuotationForm.css */
+
+/* --- 1. ROOT LAYOUT --- */
+.quotation-wrapper {
+  display: flex;
+  height: calc(100vh - 64px);
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+/* --- 2. SIDEBAR EDITOR (Left Pane) --- */
+.q-editor-pane {
+  width: 460px;
+  background: white;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+}
+
+.q-editor-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.q-title h2 { 
+  font-size: 1.25rem; 
+  font-weight: 800; 
+  color: #1e293b; 
+  margin: 0;
+}
+
+.q-title p { 
+  font-size: 0.65rem; 
+  color: #94a3b8; 
+  font-weight: 900; 
+  letter-spacing: 0.1em; 
+  text-transform: uppercase;
+}
+
+.q-editor-scroll {
+  padding: 1.5rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.q-editor-scroll::-webkit-scrollbar { width: 5px; }
+.q-editor-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+.q-input-group { margin-bottom: 1rem; }
+.q-input-group label {
+  display: block; font-size: 9px; font-weight: 900; color: #94a3b8;
+  text-transform: uppercase; margin-bottom: 0.4rem; letter-spacing: 0.05em;
+}
+
+.q-input-group input, .q-input-group select, .q-input-group textarea {
+  width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #e2e8f0; border-radius: 0.5rem;
+  font-size: 0.8rem; color: #1e293b; background: #fcfdfe; transition: all 0.2s;
+}
+
+.q-input-group input:focus, .q-input-group select:focus {
+  border-color: #3b82f6; outline: none; background: white; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.q-item-box {
+  background: #f8faff; border: 1px solid #e0e7ff; padding: 0.75rem;
+  border-radius: 0.75rem; margin-bottom: 0.75rem; position: relative;
+}
+
+/* --- 3. PREVIEW CANVAS (Right Pane) --- */
+.q-preview-pane {
+  flex: 1; display: flex; flex-direction: column; background: #cbd5e1; overflow: hidden;
+}
+
+.q-toolbar {
+  padding: 1rem 2rem; background: white; border-bottom: 1px solid #cbd5e1;
+  display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.q-viewport {
+  flex: 1; 
+  overflow-y: auto; 
+  padding: 40px 20px; 
+  display: flex; 
+  flex-direction: column;
+  align-items: center;    
+  gap: 30px;              
+  background: #525659;    
+}
+
+/* --- 4. THE PHYSICAL QUOTATION ENGINE (A4 Logic) --- */
+.quotation-paper {
+  width: 210mm;
+  height: 296mm; /* Exactly 1mm less than 297 to prevent accidental overflow blank pages */
+  padding: 10mm;
+  margin-bottom: 40px; /* Moves gap to CSS instead of inline */
+  background: white;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  color: black;
+  font-family: 'Times New Roman', Times, serif;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  transform-origin: top center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* THE BORDER BOX CONTAINER */
+.qt-outer-box {
+  border: 1.5pt solid black;
+  flex: 1;
+  display: flex;
+  height: calc(100% - 20px);
+  flex-direction: column;
+  background: white;
+  overflow: hidden;
+}
+
+/* Header Section */
+.qt-header { 
+  display: flex; 
+  padding: 10px; 
+  border-bottom: 1.5pt solid black; 
+  align-items: center; 
+}
+
+.qt-logo { width: 100px; flex-shrink: 0; }
+.qt-logo img { width: 100%; height: auto; }
+
+.qt-header-details { flex: 1; text-align: center; }
+.qt-header-details h1 { font-size: 20pt; font-weight: bold; margin: 0; color: #000; }
+.qt-header-details p { font-size: 8.5pt; margin: 2px 0; font-weight: bold; }
+
+.qt-banner {
+  text-align: center; font-size: 14pt; font-weight: bold; padding: 5px 0;
+  background-color: #dbeafe !important; border-bottom: 1.5pt solid black;
+  text-transform: uppercase; letter-spacing: 2px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Info Table */
+.qt-info-table { width: 100%; border-collapse: collapse; }
+.qt-info-table td { 
+  border: 1px solid black; 
+  padding: 8px 10px; 
+  vertical-align: top; 
+  width: 50%; 
+  font-size: 9.5pt; 
+}
+
+.qt-row-line { display: flex; margin-bottom: 4px; align-items: flex-start; }
+.qt-label { font-weight: bold; width: 145px; flex-shrink: 0; }
+.qt-colon { width: 15px; font-weight: bold; text-align: center; }
+
+.qt-subject-area {
+  padding: 12px 10px; 
+  border-bottom: 1.5pt solid black; 
+  font-size: 10pt; 
+  line-height: 1.4;
+}
+
+/* Items Table */
+.qt-items-table { 
+  width: 100%; 
+  border-collapse: collapse; 
+  table-layout: fixed; 
+}
+.qt-items-table th, .qt-items-table td { 
+  border: 1px solid black; 
+  padding: 8px 6px; 
+  font-size: 10pt; 
+  vertical-align: middle; 
+}
+.qt-items-table th { 
+  background: #f2f2f2 !important; 
+  font-weight: bold; 
+  text-transform: uppercase;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Footer UI Labels */
+.qt-total-label {
+  text-align: right;
+  padding: 6px 10px;
+  font-size: 9.5pt;
+  font-weight: bold;
+  border: 1px solid black;
+  background: #f9fafb !important;
+  -webkit-print-color-adjust: exact;
+}
+
+.qt-total-val {
+  text-align: right;
+  padding: 6px 10px;
+  font-size: 9.5pt;
+  border: 1px solid black;
+}
+
+.qt-terms-box { 
+  padding: 8px 12px; 
+  border-top: 1px solid black;
+}
+
+.qt-terms-title { color: #dc2626; font-weight: bold; text-decoration: underline; margin-bottom: 4px; font-size: 11pt; }
+.qt-terms-content { color: #1e40af; font-weight: bold; font-size: 9.5pt; line-height: 1.4; }
+
+.qt-signatory-section {
+  border-top: 1.5pt solid black;
+}
+
+.qt-bank-table { width: 100%; border-collapse: collapse; }
+.qt-bank-table td { 
+  border-bottom: 1px solid black; 
+  border-right: 1px solid black; 
+  padding: 6px 10px; 
+  font-size: 9pt;
+  font-weight: bold;
+}
+.qt-bank-table td:last-child { border-right: none; }
+
+.qt-jurisdiction {
+  text-align: center; font-size: 8pt; font-weight: bold; margin-top: 0px; text-transform: uppercase; color: #444;
+}
+
+/* --- 5. PRINT CONFIGURATION (THE FIX) --- */
+@media print {
+  @page { margin: 0; size: A4; }
+
+  /* 1. HIDE THE ACTUAL APP */
+  body > *:not(#print-magic-container) {
+    display: none !important;
+  }
+
+  /* 2. SHOW AND POSITION THE CLONE */
+  #print-magic-container {
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    z-index: 9999 !important;
+  }
+
+  /* 3. ENSURE PAGES STACK AND BREAK */
+  .quotation-paper {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 10mm !important;
+    box-shadow: none !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    transform: none !important;
+  }
+
+  /* Prevent blank page at the end */
+  .quotation-paper:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+}
+
+/* --- 6. MOBILE RESPONSIVENESS --- */
+@media (max-width: 1024px) {
+  .mobile-view-switcher { display: flex; position: fixed; bottom: 0; left: 0; width: 100%; height: 70px; background: white; z-index: 100; border-top: 1px solid #e2e8f0; }
+  .mobile-hidden { display: none !important; }
+  .mobile-active { display: flex !important; flex-direction: column; z-index: 10; }
+  .q-editor-pane, .q-preview-pane { position: absolute; top: 0; left: 0; width: 100% !important; height: calc(100% - 70px) !important; }
+  .q-viewport { padding: 20px 5px !important; padding-bottom: 200px !important; }
+  
+  .mobile-action-bar {
+    position: fixed; bottom: 85px; left: 0; width: 100%; display: flex;
+    flex-direction: column; align-items: center; padding: 0 15px; z-index: 110; pointer-events: none;
+  }
+  .mobile-action-bar button { pointer-events: auto; }
+}

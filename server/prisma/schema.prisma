@@ -1,0 +1,174 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["multiSchema"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  schemas  = ["Mahapp"]
+}
+
+model User {
+  id              String           @id @default(uuid())
+  email           String           @unique
+  password        String
+  name            String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  BusinessProfile BusinessProfile?
+  Product         Product[]
+  Category        Category[]
+  Party           Party[]
+  Invoice         Invoice[]
+  Quotation       Quotation[]
+
+  @@map("User")
+  @@schema("Mahapp")
+}
+
+model BusinessProfile {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  companyName String
+  tagline     String?
+  address     String?
+  city        String?
+  state       String?
+  pincode     String?
+  phone       String?
+  email       String?
+  gstin       String?
+  pan         String?
+  cin         String?
+  logo        String?
+  bankDetails Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  User        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("BusinessProfile")
+  @@schema("Mahapp")
+}
+
+model Product {
+  id              String    @id @default(uuid())
+  userId          String
+  name            String
+  sku             String?
+  category        String?
+  price           Float?    @default(0)
+  stock           Int?      @default(0)
+  minStock        Int?      @default(0)
+  description     String?
+  itemType        String?   @default("Product")
+  hsn             String?
+  unit            String?
+  itemCode        String?
+  purchasePrice   Float?    @default(0)
+  taxRate         String?
+  openingQuantity Int?      @default(0)
+  atPrice         Float?    @default(0)
+  asOfDate        DateTime?
+  location        String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  User            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("Product")
+  @@schema("Mahapp")
+}
+
+model Party {
+  id                       String   @id @default(uuid())
+  userId                   String
+  name                     String
+  customerName             String?
+  type                     String?  @default("Customer")
+  phone                    String?
+  email                    String?
+  address                  String?
+  billingAddress           String?
+  shippingAddress          String?
+  isShippingAddressEnabled Boolean? @default(false)
+  balance                  Float?   @default(0)
+  gstin                    String?
+  gstType                  String?
+  state                    String?
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+  User                     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("Party")
+  @@schema("Mahapp")
+}
+
+model Invoice {
+  id            String   @id @default(uuid())
+  userId        String
+  invoiceNumber String   @unique
+  date          DateTime
+  partyName     String
+  workOrderNumber String?
+  transporter     String?
+  freight         Float?    @default(0)
+  status        String   @default("Pending")
+  amount        Float?    @default(0)
+  amountPaid      Float?    @default(0)
+  balanceDue      Float?    @default(0)
+  dueDate         DateTime?
+  items           Json?
+  pdfUrl        String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  User          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("Invoice")
+  @@schema("Mahapp")
+}
+
+model Category {
+  id        String   @id @default(uuid())
+  userId    String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  User      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("Category")
+  @@schema("Mahapp")
+}
+
+
+model Quotation {
+  id              String   @id @default(uuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  quotationNumber String   @unique
+  offerDate       DateTime
+  partyName       String
+  isPerformaInvoice   Boolean  @default(false)
+  amountPaid          Float?    @default(0)
+  balanceDue          Float?    @default(0)
+  dueDate             DateTime?
+  
+  // --- SNAPSHOT FIELDS (Added these for perfection) ---
+  reference           String?
+  kindAttention       String?
+  subject             String?
+  packagingForwarding Float    @default(0)
+  items               Json?    // Snapshot of line items (name, qty, rate)
+  terms               Json?    // Snapshot of Terms & Conditions
+  billedTo            Json?    // Snapshot of Customer Address/Contact at that time
+  // ----------------------------------------------------
+
+  total           Float    @default(0)
+  pdfUrl          String?
+  status          String   @default("Finalized")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("Quotation")
+  @@schema("Mahapp")
+}
